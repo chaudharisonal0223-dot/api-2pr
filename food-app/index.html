@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thali Express – Online Food Bazaar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">Thali<span>Express</span></a>
+  <div class="search">
+    <input id="searchInput" type="text" placeholder="Dish search karo, jaise chicken, cake…">
+    <button id="searchBtn" aria-label="Search">🔍</button>
+  </div>
+  <span id="status" class="status">Online</span>
+</header>
+<nav id="categories" class="cats"></nav>
+
+<section class="banner">
+  <p class="tag">Aaj ki deal</p>
+  <h2 id="dealText">Pehle order par 20% off</h2>
+  <p>Garam khana, 30 minute mein aapke ghar.</p>
+</section>
+
+<p id="orderMsg" class="order-msg"></p>
+
+<div class="layout">
+  <aside class="filters">
+    <h3>Filter</h3>
+    <label>Sort karo
+      <select id="sortBy">
+        <option value="">Recommended</option>
+        <option value="low">Price: kam se zyada</option>
+        <option value="high">Price: zyada se kam</option>
+        <option value="rating">Sabse achhi rating</option>
+      </select>
+    </label>
+    <label>Max price: ₹<span id="maxPriceLabel">300</span>
+      <input id="maxPrice" type="range" min="99" max="300" value="300">
+    </label>
+  </aside>
+  <main>
+    <p class="results"><b id="resultCount">0 dishes</b> <span id="message"></span></p>
+    <div id="menu" class="menu"></div>
+  </main>
+</div>
+
+<div id="checkout" class="modal" hidden>
+  <form id="checkoutForm" class="modal-box" novalidate>
+    <h3>Delivery details</h3>
+    <ul id="checkoutList" class="checkout-list"></ul>
+    <label>Naam <input id="custName" type="text" placeholder="Aapka pura naam"></label>
+    <label>Mobile number <input id="custPhone" type="tel" maxlength="10" placeholder="10 digit number"></label>
+    <label>Delivery address <textarea id="custAddress" rows="3" placeholder="Ghar no., society, area, city"></textarea></label>
+    <label>Payment
+      <select id="custPay">
+        <option value="">-- Payment chuno --</option>
+        <option>Cash on Delivery</option><option>UPI</option><option>Card</option>
+      </select>
+    </label>
+    <p id="formError" class="form-error"></p>
+    <p class="total">Total: ₹<span id="checkoutTotal">0</span></p>
+    <div class="actions">
+      <button type="button" id="cancelOrder" class="ghost">Cancel</button>
+      <button type="submit" class="primary">Confirm order</button>
+    </div>
+  </form>
+</div>
+
+<!-- Order hone ke baad order information -->
+<div id="receipt" class="modal" hidden>
+  <div class="modal-box receipt">
+    <p class="tick" aria-hidden="true">✓</p>
+    <h3>Order confirm ho gaya!</h3>
+    <p id="orderId" class="order-id"></p>
+    <ul id="receiptList" class="checkout-list"></ul>
+    <dl id="receiptInfo" class="info-list"></dl>
+    <button id="closeReceipt" class="primary">Theek hai</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<footer><button id="toTop">Upar jao ↑</button><p>Thali Express · College project · TheMealDB API</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
